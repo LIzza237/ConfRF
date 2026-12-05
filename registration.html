@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конференции.РФ — Регистрация</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="registerPage" class="page active">
+    <div class="page-header">
+      <h2>Регистрация</h2>
+      <span class="brand">Конференции.РФ</span>
+    </div>
+
+    <form id="registerForm">
+      <label for="regLogin">Логин</label>
+      <input type="text" id="regLogin" placeholder="Логин (латиница и цифры, не менее 6 символов)" required>
+      <div class="field-error" id="regLoginError"></div>
+
+      <label for="regPassword">Пароль</label>
+      <div class="password-container">
+        <input type="password" id="regPassword" placeholder="Пароль (минимум 8 символов)" required>
+        <span class="toggle-password" id="toggleRegPassword">👁</span>
+      </div>
+      <div class="field-error" id="regPasswordError"></div>
+
+      <label for="regConfirmPassword">Подтвердите пароль</label>
+      <div class="password-container">
+        <input type="password" id="regConfirmPassword" placeholder="Подтвердите пароль" required>
+        <span class="toggle-password" id="toggleRegConfirmPassword">👁</span>
+      </div>
+      <div class="field-error" id="regConfirmError"></div>
+
+      <label for="regFullName">ФИО</label>
+      <input type="text" id="regFullName" placeholder="ФИО (кириллица и пробелы)" required>
+      <div class="field-error" id="regFullNameError"></div>
+
+      <label for="regPhone">Телефон</label>
+      <input type="tel" id="regPhone" placeholder="8(XXX)XXX-XX-XX или +7XXXXXXXXXX" required>
+      <div class="field-error" id="regPhoneError"></div>
+
+      <label for="regEmail">Email</label>
+      <input type="email" id="regEmail" placeholder="name@domain.ru" required>
+      <div class="field-error" id="regEmailError"></div>
+
+      <div class="button-container">
+        <button type="submit">Зарегистрироваться</button>
+      </div>
+    </form>
+
+    <p>Уже есть аккаунт? <a href="index.html">Войти</a></p>
+  </div>
+
+  <div id="notification" class="notification"></div>
+
+  <script src="js/common_logic.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      initializePasswordToggles();
+      setupRegisterPage();
+      showNotificationFromStorage();
+    });
+  </script>
+</body>
+</html>

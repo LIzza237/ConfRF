@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конференции.РФ — Новая заявка</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="createApplicationPage" class="page active">
+    <div class="page-header">
+      <h2>Формирование заявки</h2>
+      <span class="brand">Конференции.РФ</span>
+    </div>
+
+    <p>Здравствуйте, <span id="currentUserName"></span>. Выберите помещение и условия бронирования.</p>
+
+    <form id="applicationForm">
+      <label for="roomSelect">Помещение для конференции:</label>
+      <div class="carousel">
+        <button class="carousel-btn" id="roomPrev" type="button" aria-label="Предыдущий зал">‹</button>
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="roomTrack"></div>
+        </div>
+        <button class="carousel-btn" id="roomNext" type="button" aria-label="Следующий зал">›</button>
+      </div>
+      <div class="carousel-dots" id="roomDots"></div>
+
+      <select id="roomSelect" required>
+        <option value="" disabled>Выберите зал</option>
+      </select>
+
+      <label for="startDate">Желаемая дата начала конференции:</label>
+      <input type="date" id="startDate" required>
+
+      <label for="startTime">Время начала:</label>
+      <select id="startTime" required></select>
+
+      <label for="paymentSelect">Способ оплаты:</label>
+      <select id="paymentSelect" required>
+        <option value="При очном посещении">При очном посещении</option>
+        <option value="Перевод по СБП">Перевод по СБП</option>
+      </select>
+
+      <div class="button-container">
+        <button type="submit">Отправить</button>
+        <button type="button" id="backBtn" class="btn">Назад</button>
+        <button type="button" id="logoutBtn" class="btn">Выйти</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="notification" class="notification"></div>
+
+  <script src="js/common_logic.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      setupCreateApplicationPage();
+      showNotificationFromStorage();
+    });
+  </script>
+</body>
+</html>

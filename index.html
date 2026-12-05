@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конференции.РФ — Вход</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="loginPage" class="page active auth-card">
+    <div class="page-header">
+      <h2>Авторизация</h2>
+      <span class="brand">Конференции.РФ</span>
+    </div>
+
+    <form id="loginForm">
+      <label for="loginInput">Логин</label>
+      <input type="text" id="loginInput" placeholder="Логин" required>
+
+      <label for="passwordInput">Пароль</label>
+      <div class="password-container">
+        <input type="password" id="passwordInput" placeholder="Пароль" required>
+        <span class="toggle-password" id="toggleLoginPassword">👁</span>
+      </div>
+
+      <div class="button-container">
+        <button type="submit">Войти</button>
+      </div>
+    </form>
+
+    <p>Еще не зарегистрированы? <a href="registration.html">Регистрация</a></p>
+  </div>
+
+  <div id="notification" class="notification"></div>
+
+  <script src="js/common_logic.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      initializePasswordToggles();
+      setupLoginPage();
+      showNotificationFromStorage();
+    });
+  </script>
+</body>
+</html>

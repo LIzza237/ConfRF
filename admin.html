@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конференции.РФ — Панель администратора</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="adminPage" class="page active">
+    <div class="page-header">
+      <h2>Панель администратора</h2>
+      <span class="brand">Конференции.РФ</span>
+    </div>
+
+    <div id="userGreeting">Здравствуйте, <span id="currentUserName"></span></div>
+
+    <div class="admin-filters">
+      <select id="statusFilter">
+        <option value="Все">Все статусы</option>
+        <option value="Новая">Новая</option>
+        <option value="Мероприятие назначено">Мероприятие назначено</option>
+        <option value="Завершено">Завершено</option>
+      </select>
+      <input type="text" id="adminSearch" placeholder="Поиск по ФИО, залу или № заявки">
+    </div>
+
+    <div class="cards-grid" id="adminCards"></div>
+
+    <div class="button-container">
+      <button id="logoutBtn" type="button">Выйти</button>
+    </div>
+  </div>
+
+  <div id="notification" class="notification"></div>
+
+  <script src="js/common_logic.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      setupAdminPage();
+      showNotificationFromStorage();
+    });
+  </script>
+</body>
+</html>

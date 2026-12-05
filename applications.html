@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конференции.РФ — Мои заявки</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="applicationsPage" class="page active">
+    <div class="page-header">
+      <h2>Личный кабинет — Мои заявки</h2>
+      <span class="brand">Конференции.РФ</span>
+    </div>
+
+    <div id="userGreeting">Здравствуйте, <span id="currentUserName"></span></div>
+
+    <div class="table-container">
+      <table id="applicationsTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Помещение</th>
+            <th>Дата</th>
+            <th>Время</th>
+            <th>Способ оплаты</th>
+            <th>Статус</th>
+            <th>Отзыв</th>
+          </tr>
+        </thead>
+        <tbody id="applicationsList"></tbody>
+      </table>
+    </div>
+
+    <div class="button-container">
+      <button id="createAppBtn" type="button">Создать новую заявку</button>
+      <button id="logoutBtn" type="button">Выйти</button>
+    </div>
+  </div>
+
+  <div id="reviewOverlay" class="modal-overlay">
+    <div class="modal">
+      <h3>Отзыв о мероприятии</h3>
+      <p class="hint">Расскажите, как прошло мероприятие.</p>
+      <textarea id="reviewText" placeholder="Ваш отзыв..."></textarea>
+      <div class="button-container">
+        <button id="saveReviewBtn" type="button">Сохранить</button>
+        <button id="cancelReviewBtn" type="button">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notification" class="notification"></div>
+
+  <script src="js/common_logic.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      setupApplicationsPage();
+      showNotificationFromStorage();
+    });
+  </script>
+</body>
+</html>
